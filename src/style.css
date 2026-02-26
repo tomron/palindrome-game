@@ -1,0 +1,323 @@
+/* ── Design tokens ──────────────────────────────────────────────────── */
+:root {
+  --lemon: #f5e642;
+  --lemon-dark: #d4c400;
+  --lime: #a8d832;
+  --lime-dark: #7aaa14;
+  --lime-light: #d6f080;
+  --green-deep: #3a6b00;
+  --off-white: #fafef0;
+  --text-dark: #1a2800;
+  --text-mid: #3a4a00;
+  --shadow: rgba(60, 100, 0, 0.18);
+  --plate-bg: #f0f7c8;
+  --plate-border: #7aaa14;
+  --tile-bg: #fff9cc;
+  --tile-border: #b8d94a;
+  --tile-selected: #f5e642;
+  --tile-selected-border: #d4c400;
+  --tile-solved: #a8d832;
+  --tile-solved-border: #7aaa14;
+  --tile-size: clamp(44px, 13vw, 72px);
+  --font-digit: 'Courier New', 'Lucida Console', monospace;
+}
+
+/* ── Reset / base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(160deg, var(--off-white) 0%, var(--lime-light) 100%);
+  color: var(--text-dark);
+  min-height: 100dvh;
+}
+
+.hidden { display: none !important; }
+
+/* ── Screens ────────────────────────────────────────────────────────── */
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────── */
+.title {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: var(--green-deep);
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  color: var(--text-mid);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* ── Start screen ───────────────────────────────────────────────────── */
+.start-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.selection-group {
+  width: 100%;
+  text-align: center;
+}
+
+.selection-group h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-mid);
+  margin-bottom: 0.6rem;
+}
+
+.btn-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.select-btn {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--lime-dark);
+  background: var(--off-white);
+  color: var(--text-dark);
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  min-height: 44px;
+}
+
+.select-btn:hover { background: var(--lime-light); }
+
+.select-btn.active {
+  background: var(--lime);
+  border-color: var(--lime-dark);
+  color: var(--green-deep);
+}
+
+/* ── Primary button ─────────────────────────────────────────────────── */
+.primary-btn {
+  padding: 0.75rem 2rem;
+  background: var(--lemon);
+  border: 2px solid var(--lemon-dark);
+  border-radius: 100px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  min-height: 44px;
+  box-shadow: 0 3px 8px var(--shadow);
+}
+
+.primary-btn:hover {
+  background: var(--lime);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active { transform: translateY(0); }
+
+/* ── Game screen ────────────────────────────────────────────────────── */
+.game-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ── HUD ────────────────────────────────────────────────────────────── */
+.hud {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  background: rgba(255,255,255,0.55);
+  border: 1.5px solid var(--tile-border);
+  border-radius: 12px;
+  padding: 0.5rem 1.2rem;
+  backdrop-filter: blur(4px);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-mid);
+}
+
+.hud-value {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--green-deep);
+  font-family: var(--font-digit);
+  line-height: 1.2;
+}
+
+/* ── License plate ──────────────────────────────────────────────────── */
+.plate-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.plate {
+  display: inline-flex;
+  gap: clamp(4px, 1.5vw, 10px);
+  padding: clamp(10px, 3vw, 18px) clamp(14px, 4vw, 26px);
+  background: var(--plate-bg);
+  border: 3px solid var(--plate-border);
+  border-radius: 14px;
+  box-shadow:
+    0 4px 16px var(--shadow),
+    inset 0 1px 3px rgba(255,255,255,0.6);
+}
+
+/* ── Digit tile ─────────────────────────────────────────────────────── */
+.digit-tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border: 2.5px solid var(--tile-border);
+  border-radius: 8px;
+  background: var(--tile-bg);
+  font-family: var(--font-digit);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 900;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.1s, box-shadow 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 5px var(--shadow);
+}
+
+.digit-tile:hover:not(:disabled) {
+  background: var(--lemon);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+.digit-tile.selected {
+  background: var(--tile-selected);
+  border-color: var(--tile-selected-border);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+.digit-tile.solved {
+  background: var(--tile-solved);
+  border-color: var(--tile-solved-border);
+  animation: pop 0.3s ease;
+}
+
+.digit-tile:disabled { cursor: not-allowed; opacity: 0.75; }
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ── Flag area ──────────────────────────────────────────────────────── */
+.flag-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flag-btn {
+  padding: 0.55rem 1.2rem;
+  background: transparent;
+  border: 2px solid var(--lime-dark);
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  cursor: pointer;
+  transition: background 0.15s;
+  min-height: 44px;
+}
+
+.flag-btn:hover { background: var(--lime-light); }
+
+.flag-feedback {
+  background: #fff4cc;
+  border: 1.5px solid var(--lemon-dark);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-align: center;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Next / menu ────────────────────────────────────────────────────── */
+.next-area { display: flex; justify-content: center; }
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-mid);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 100px;
+  transition: color 0.15s;
+  min-height: 44px;
+}
+
+.menu-btn:hover { color: var(--green-deep); text-decoration: underline; }
+
+/* ── End screen ─────────────────────────────────────────────────────── */
+.end-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.end-stats {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-mid);
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────────────── */
+@media (max-width: 360px) {
+  .plate { padding: 8px 10px; gap: 3px; }
+}
