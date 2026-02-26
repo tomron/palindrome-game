@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palindrome Game</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <div class="start-content">
+        <h1 class="title">🍋 Palindrome</h1>
+        <p class="subtitle">Swap digits to form a palindrome</p>
+
+        <div class="selection-group">
+          <h2>Mode</h2>
+          <div class="btn-group" id="mode-buttons">
+            <button class="select-btn active" data-mode="classic">Classic</button>
+            <button class="select-btn" data-mode="challenge">Challenge ⏱</button>
+          </div>
+        </div>
+
+        <div class="selection-group">
+          <h2>Difficulty</h2>
+          <div class="btn-group" id="difficulty-buttons">
+            <button class="select-btn active" data-difficulty="low">Low</button>
+            <button class="select-btn" data-difficulty="medium">Medium</button>
+            <button class="select-btn" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="primary-btn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+      <div class="game-content">
+        <!-- HUD -->
+        <div id="hud" class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Moves</span>
+            <span id="move-counter" class="hud-value">0</span>
+          </div>
+          <div class="hud-item challenge-only hidden">
+            <span class="hud-label">Score</span>
+            <span id="score-display" class="hud-value">0</span>
+          </div>
+          <div class="hud-item challenge-only hidden">
+            <span class="hud-label">Time</span>
+            <span id="timer-display" class="hud-value">60</span>
+          </div>
+        </div>
+
+        <!-- Plate -->
+        <div class="plate-wrapper">
+          <div id="plate" class="plate"></div>
+        </div>
+
+        <!-- Flag button -->
+        <div id="flag-area" class="flag-area hidden">
+          <div id="flag-feedback" class="flag-feedback hidden">
+            That plate can be solved — keep trying!
+          </div>
+          <button id="flag-btn" class="flag-btn">✗ Cannot be palindrome</button>
+        </div>
+
+        <!-- Next puzzle button (classic mode) -->
+        <div id="next-area" class="next-area hidden">
+          <button id="next-btn" class="primary-btn">Next Puzzle →</button>
+        </div>
+
+        <button id="menu-btn" class="menu-btn">Menu</button>
+      </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="screen hidden">
+      <div class="end-content">
+        <h1 id="end-title" class="title"></h1>
+        <p id="end-stats" class="end-stats"></p>
+        <button id="play-again-btn" class="primary-btn">Play Again</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
